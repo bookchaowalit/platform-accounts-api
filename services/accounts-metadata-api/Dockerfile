@@ -1,7 +1,7 @@
 # Build from the accounts repository root: docker build -f services/accounts-metadata-api/Dockerfile -t solo-accounts-metadata-api .
 # Only the files declared in service.yaml data.reads are baked in; nothing else from the repo.
 FROM python:3.12-slim
-COPY --from=ghcr.io/astral-sh/uv:0.13.1 /uv /usr/local/bin/uv
+COPY --from=ghcr.io/astral-sh/uv:0.13.13 /uv /usr/local/bin/uv
 
 # Dependencies come from uv.lock (--frozen), so every build installs the versions CI tested; the
 # vendored service-auth is a path source in that lock, so it sits at the same relative path as in the repo.
