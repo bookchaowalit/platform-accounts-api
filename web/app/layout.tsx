@@ -1,6 +1,9 @@
 import type { Metadata } from 'next';
+import { Noto_Sans_Thai } from 'next/font/google';
 import Link from 'next/link';
 import './globals.css';
+
+const thai = Noto_Sans_Thai({ subsets: ['thai', 'latin'], variable: '--font-thai', display: 'swap' });
 
 export const metadata: Metadata = {
   title: 'Accounts',
@@ -14,7 +17,7 @@ const NAV = [
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="th">
+    <html lang="th" className={thai.variable}>
       <body>
         <a href="#main" className="skip-link">ข้ามไปเนื้อหา</a>
         <header className="top">
