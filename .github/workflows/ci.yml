@@ -52,7 +52,7 @@ jobs:
 
   design-floor:
     # ADR-0007 design floor on the pages that render without a backend or login (/login, the 404).
-    uses: bookchaowalit/platform-ci-workflows/.github/workflows/design-floor.yml@3c5e72882cb0f65269df2903d38c891004f2cdd9 # v1.6.11
+    uses: bookchaowalit/platform-ci-workflows/.github/workflows/design-floor.yml@44f839d54c30b968234e0b030a9da414662d3dbe # v1.7.0
     with:
       working-directory: web
       build-command: NEXT_TELEMETRY_DISABLED=1 npm run build
