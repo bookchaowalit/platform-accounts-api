@@ -1,9 +1,7 @@
 import type { Metadata } from 'next';
-import { Noto_Sans_Thai } from 'next/font/google';
+import { thai, preloadFonts } from './fonts';
 import Link from 'next/link';
 import './globals.css';
-
-const thai = Noto_Sans_Thai({ subsets: ['thai', 'latin'], variable: '--font-thai', display: 'swap' });
 
 export const metadata: Metadata = {
   title: 'Accounts',
@@ -16,6 +14,7 @@ const NAV = [
 ] as const;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  preloadFonts(thai);
   return (
     <html lang="th" className={thai.variable}>
       <body>
