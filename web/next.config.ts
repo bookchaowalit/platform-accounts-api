@@ -8,11 +8,17 @@ const securityHeaders = [
   { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
 ];
 
+// File names in public/fonts hold a content hash (app/fonts.css).
+const FONT_CACHE = {
+  source: '/fonts/:file*',
+  headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+};
+
 const config: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   turbopack: { root: process.cwd() },
-  async headers() { return [{ source: '/:path*', headers: securityHeaders }]; },
+  async headers() { return [FONT_CACHE, { source: '/:path*', headers: securityHeaders }]; },
 };
 
 export default config;
