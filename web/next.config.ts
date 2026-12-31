@@ -3,7 +3,8 @@ import type { NextConfig } from 'next';
 const securityHeaders = [
   { key: 'X-Frame-Options', value: 'DENY' },
   { key: 'X-Content-Type-Options', value: 'nosniff' },
-  { key: 'Referrer-Policy', value: 'no-referrer' },
+  // Not no-referrer: under it a browser posts the sign-in and sign-out forms with "Origin: null", which the request guard refuses.
+  { key: 'Referrer-Policy', value: 'same-origin' },
   { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains' },
   { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
 ];
